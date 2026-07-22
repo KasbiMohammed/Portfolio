@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasbi Mohammed - Software & Data Engineer</title>
+    <meta name="description" content="Expert en Software Engineering et Data Engineering. Architecte de solutions modernes, plateformes de données cloud et intégration IA.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#64748b',
+                        background: '#0f172a',
+                        foreground: '#f8fafc',
+                        card: '#1e293b',
+                        'card-foreground': '#f8fafc',
+                        muted: '#334155',
+                        'muted-foreground': '#94a3b8',
+                        border: '#334155',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#home" class="text-2xl font-bold text-primary">KM</a>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="text-muted-foreground hover:text-primary transition-colors">Accueil</a>
+                    <a href="#software" class="text-muted-foreground hover:text-primary transition-colors">Software Engineering</a>
+                    <a href="#data" class="text-muted-foreground hover:text-primary transition-colors">Data Engineering</a>
+                    <a href="#projects" class="text-muted-foreground hover:text-primary transition-colors">Projets</a>
+                    <a href="#contact" class="text-muted-foreground hover:text-primary transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="https://github.com" target="_blank" class="text-muted-foreground hover:text-primary transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="text-muted-foreground hover:text-primary transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-secondary/5"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center mb-6">
+                <div class="flex items-center space-x-2 bg-primary/10 rounded-full px-4 py-2">
+                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <span class="text-sm font-medium text-primary">Software & Data Engineer</span>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 gradient-text">Kasbi Mohammed</h1>
+            <p class="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+                Architecte de solutions modernes, spécialisé en développement logiciel,
+                plateformes de données cloud et intégration d'intelligence artificielle
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <a href="#projects" class="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-lg font-medium transition-colors inline-flex items-center">
+                    Voir mes projets
+                    <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </a>
+                <a href="#contact" class="border border-input bg-background hover:bg-accent hover:text-accent-foreground px-8 py-3 rounded-lg font-medium transition-colors">
+                    Me contacter
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-card border border-border rounded-lg p-6 card-hover">
+                    <svg class="w-12 h-12 text-primary mb-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <h3 class="text-lg font-semibold mb-2">Software Engineering</h3>
+                    <p class="text-sm text-muted-foreground">Architecture logicielle, microservices, CI/CD, cloud native</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 card-hover">
+                    <svg class="w-12 h-12 text-primary mb-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                    <h3 class="text-lg font-semibold mb-2">Data Engineering</h3>
+                    <p class="text-sm text-muted-foreground">Pipelines de données, lakehouse, streaming, analytics engineering</p>
+                </div>
+                <div class="bg-card border border-border rounded-lg p-6 card-hover">
+                    <svg class="w-12 h-12 text-primary mb-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <h3 class="text-lg font-semibold mb-2">AI Integration</h3>
+                    <p class="text-sm text-muted-foreground">LLM APIs, RAG applications, AI agents, context engineering</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software Engineering Section -->
+    <section id="software" class="py-20 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Software Engineering</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Conception et développement d'applications modernes, scalables et sécurisées
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- AI & Modern Development -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">AI & Modern Development</h3>
+                    <p class="text-sm text-muted-foreground mb-4">6 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">AI-Assisted Development</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">AI Agent Engineering</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">LLM APIs</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">RAG Applications</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">MCP</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Context Engineering</span>
+                    </div>
+                </div>
+
+                <!-- Architecture & Design -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Architecture & Design</h3>
+                    <p class="text-sm text-muted-foreground mb-4">7 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Clean Architecture</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">DDD</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Event Driven</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">CQRS</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Design Patterns</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">System Design</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Microservices</span>
+                    </div>
+                </div>
+
+                <!-- API & Backend -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">API & Backend</h3>
+                    <p class="text-sm text-muted-foreground mb-4">7 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">REST API</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">GraphQL</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Backend</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">API Design</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Distributed Systems</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Real-Time</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">WebSockets</span>
+                    </div>
+                </div>
+
+                <!-- Cloud & DevOps -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Cloud & DevOps</h3>
+                    <p class="text-sm text-muted-foreground mb-4">8 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Cloud Native</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Serverless</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Edge Computing</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Docker</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Kubernetes</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">CI/CD</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">GitHub Actions</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">GitLab CI</span>
+                    </div>
+                </div>
+
+                <!-- Security & Observability -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-red-500 to-rose-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Security & Observability</h3>
+                    <p class="text-sm text-muted-foreground mb-4">9 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">DevSecOps</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">OAuth2</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">JWT</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Security</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">OpenTelemetry</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Grafana</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Prometheus</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Logging</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Monitoring</span>
+                    </div>
+                </div>
+
+                <!-- Testing & Performance -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-yellow-500 to-amber-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Testing & Performance</h3>
+                    <p class="text-sm text-muted-foreground mb-4">8 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Unit Testing</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Integration Testing</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">E2E Testing</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Performance</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Responsive</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Accessibility</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">PWA</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">SEO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Engineering Section -->
+    <section id="data" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Data Engineering</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Construction de pipelines de données modernes et de plateformes analytics à grande échelle
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Data Processing & Pipelines -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Data Processing & Pipelines</h3>
+                    <p class="text-sm text-muted-foreground mb-4">10 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">ETL</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">ELT</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Pipelines</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Airflow</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">dbt</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Spark</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">PySpark</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Kafka</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Streaming</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Batch</span>
+                    </div>
+                </div>
+
+                <!-- Data Architecture -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Data Architecture</h3>
+                    <p class="text-sm text-muted-foreground mb-4">8 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Lakehouse</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Lake</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Warehouse</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Delta Lake</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Iceberg</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Modeling</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">SQL</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Python</span>
+                    </div>
+                </div>
+
+                <!-- Cloud Data Platforms -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Cloud Data Platforms</h3>
+                    <p class="text-sm text-muted-foreground mb-4">9 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Snowflake</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Databricks</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">BigQuery</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">AWS</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Azure</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">GCP</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Feature Store</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">MLOps</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">ML Pipelines</span>
+                    </div>
+                </div>
+
+                <!-- Data Governance -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-green-500 to-teal-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Data Governance</h3>
+                    <p class="text-sm text-muted-foreground mb-4">6 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Governance</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Quality</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Contracts</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Catalog</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Metadata</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Data Lineage</span>
+                    </div>
+                </div>
+
+                <!-- Analytics & Visualization -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Analytics & Visualization</h3>
+                    <p class="text-sm text-muted-foreground mb-4">6 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Analytics Engineering</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Power BI</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Grafana</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Monitoring</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Dashboards</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">KPIs</span>
+                    </div>
+                </div>
+
+                <!-- Infrastructure & Automation -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-red-500 to-pink-500 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Infrastructure & Automation</h3>
+                    <p class="text-sm text-muted-foreground mb-4">8 compétences clés</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Docker</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Kubernetes</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Terraform</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">IaC</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">CI/CD Data</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">AI-Native</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Agentic Data</span>
+                        <span class="bg-secondary px-2 py-1 rounded-full text-xs">Context Engineering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Projets Réalisés</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Découvrez mes projets concrets démontrant mon expertise en architecture et développement
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                        </div>
+                        <span class="bg-secondary px-3 py-1 rounded-full text-sm">Data Engineering</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">AI-Powered Analytics Platform</h3>
+                    <p class="text-muted-foreground mb-6">Plateforme d'analytics alimentée par l'IA pour l'analyse prédictive en temps réel</p>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Technologies</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-border px-2 py-1 rounded text-xs">Python</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Apache Spark</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Kafka</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">MLflow</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">TensorFlow</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Docker</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Kubernetes</span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Défis</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li>• Traitement de 10TB de données par jour</li>
+                            <li>• Latence < 100ms pour les prédictions</li>
+                            <li>• Scalabilité horizontale</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2 text-sm">Résultats</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li class="text-green-500">✓ Réduction de 40% du temps d'analyse</li>
+                            <li class="text-green-500">✓ Précision de 95% sur les prédictions</li>
+                            <li class="text-green-500">✓ Coûts réduits de 30%</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com" target="_blank" class="flex-1 border border-input bg-background hover:bg-accent px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            GitHub
+                        </a>
+                        <a href="https://demo.example.com" target="_blank" class="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            Démo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                        </div>
+                        <span class="bg-secondary px-3 py-1 rounded-full text-sm">Software Engineering</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Microservices E-Commerce</h3>
+                    <p class="text-muted-foreground mb-6">Architecture microservices pour une plateforme e-commerce haute disponibilité</p>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Technologies</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-border px-2 py-1 rounded text-xs">Node.js</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">GraphQL</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Kubernetes</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Redis</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">PostgreSQL</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">RabbitMQ</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Prometheus</span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Défis</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li>• Gestion de 10k requêtes/s</li>
+                            <li>• Disponibilité 99.99%</li>
+                            <li>• Gestion des stocks en temps réel</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2 text-sm">Résultats</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li class="text-green-500">✓ Scalabilité automatique</li>
+                            <li class="text-green-500">✓ Temps de réponse < 50ms</li>
+                            <li class="text-green-500">✓ Zero downtime deployment</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com" target="_blank" class="flex-1 border border-input bg-background hover:bg-accent px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            GitHub
+                        </a>
+                        <a href="https://demo.example.com" target="_blank" class="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            Démo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <span class="bg-secondary px-3 py-1 rounded-full text-sm">AI Integration</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">RAG Knowledge Base</h3>
+                    <p class="text-muted-foreground mb-6">Base de connaissances avec RAG pour l'assistance intelligente des employés</p>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Technologies</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-border px-2 py-1 rounded text-xs">LangChain</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">OpenAI</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Pinecone</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">FastAPI</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">React</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Next.js</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Défis</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li>• Indexation de 1M+ documents</li>
+                            <li>• Réponses pertinentes en < 2s</li>
+                            <li>• Multi-langue support</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2 text-sm">Résultats</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li class="text-green-500">✓ Réduction de 60% des tickets support</li>
+                            <li class="text-green-500">✓ Satisfaction utilisateur 4.8/5</li>
+                            <li class="text-green-500">✓ Adoption par 80% des équipes</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com" target="_blank" class="flex-1 border border-input bg-background hover:bg-accent px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            GitHub
+                        </a>
+                        <a href="https://demo.example.com" target="_blank" class="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            Démo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-card border border-border rounded-lg p-6 card-hover fade-in">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <span class="bg-secondary px-3 py-1 rounded-full text-sm">Data Engineering</span>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2">Real-Time Data Pipeline</h3>
+                    <p class="text-muted-foreground mb-6">Pipeline de données en temps réel pour le monitoring IoT industriel</p>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Technologies</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="border border-border px-2 py-1 rounded text-xs">Apache Kafka</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Flink</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">InfluxDB</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Grafana</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Python</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Docker</span>
+                            <span class="border border-border px-2 py-1 rounded text-xs">Terraform</span>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-semibold mb-2 text-sm">Défis</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li>• 1M+ événements par seconde</li>
+                            <li>• Traitement en temps réel</li>
+                            <li>• Alertes intelligentes</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2 text-sm">Résultats</h4>
+                        <ul class="space-y-1 text-sm text-muted-foreground">
+                            <li class="text-green-500">✓ Détection d'anomalies en < 1s</li>
+                            <li class="text-green-500">✓ Réduction de 70% des temps d'arrêt</li>
+                            <li class="text-green-500">✓ Économies de 200k€/an</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-3">
+                        <a href="https://github.com" target="_blank" class="flex-1 border border-input bg-background hover:bg-accent px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            GitHub
+                        </a>
+                        <a href="https://demo.example.com" target="_blank" class="flex-1 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-lg text-sm font-medium transition-colors text-center">
+                            Démo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Contact</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Intéressé par une collaboration ? N'hésitez pas à me contacter
+                </p>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-card border border-border rounded-lg p-8 fade-in">
+                    <h3 class="text-2xl font-semibold text-center mb-8">Discutons de votre prochain projet</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <a href="mailto:contact@example.com" class="flex items-center space-x-4 p-4 rounded-lg border border-border hover:border-primary/50 transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-muted-foreground">Email</p>
+                                <p class="font-medium">mohammedkasbi2000@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="flex items-center space-x-4 p-4 rounded-lg border border-border hover:border-primary/50 transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-muted-foreground">LinkedIn</p>
+                                <p class="font-medium">linkedin.com/in/kasbi-mohammed</p>
+                            </div>
+                        </a>
+                        <a href="https://github.com" target="_blank" class="flex items-center space-x-4 p-4 rounded-lg border border-border hover:border-primary/50 transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-muted-foreground">GitHub</p>
+                                <p class="font-medium">github.com/kasbi-mohammed</p>
+                            </div>
+                        </a>
+                        <div class="flex items-center space-x-4 p-4 rounded-lg border border-border">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm text-muted-foreground">Localisation</p>
+                                <p class="font-medium">Maroc</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="mailto:contact@example.com" class="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-lg font-medium transition-colors inline-flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            M'envoyer un email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-border py-8 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left">
+                    <p class="text-sm text-muted-foreground">
+                        © 2026 Kasbi Mohammed. Tous droits réservés.
+                    </p>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="https://github.com" target="_blank" class="text-muted-foreground hover:text-primary transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="text-muted-foreground hover:text-primary transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="mailto:contact@example.com" class="text-muted-foreground hover:text-primary transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-background/80', 'backdrop-blur-lg', 'border-b', 'border-border');
+            } else {
+                nav.classList.remove('bg-background/80', 'backdrop-blur-lg', 'border-b', 'border-border');
+            }
+        });
+    </script>
+</body>
+</html>
